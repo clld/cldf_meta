@@ -1,2 +1,0 @@
-graft cldf_meta
-global-exclude *.py[co]

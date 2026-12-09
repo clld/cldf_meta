@@ -55,8 +55,7 @@ class GlottocodeCol(Col):
         item = self.get_obj(item)
         if item.glottolog_id:
             return external_link(
-                'http://glottolog.org/resource/languoid/id/{}'.format(
-                    item.glottolog_id),
+                f'https://glottolog.org/resource/languoid/id/{item.glottolog_id}',
                 label=item.glottolog_id,
                 title='Language information at Glottolog')
         else:
