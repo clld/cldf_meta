@@ -215,9 +215,11 @@ def main(args):
         'Entry_Count', 'Example_Count'))
 
     # read glottolog data
-
-    catconf = cldfcatalog.Config.from_file()
-    glottolog_path = catconf.get_clone('glottolog')
+    if args.assume_yes:
+        glottolog_path = args.glottolog
+    else:
+        catconf = cldfcatalog.Config.from_file()
+        glottolog_path = catconf.get_clone('glottolog')
     glottolog = Glottolog(glottolog_path)
     languoids = {lg.id: lg for lg in glottolog.languoids(cldf_languages)}
 
